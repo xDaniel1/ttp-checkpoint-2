@@ -11,7 +11,6 @@
 //   - For EXPLAIN tasks, write your answer as a comment below the prompt
 // ============================================================
 
-
 // ------------------------------------------------------------
 // SECTION A — Passing and Receiving Props
 //
@@ -25,13 +24,13 @@
 // The StudentBadge component below is hardcoded — it always shows the same text.
 // we will update this soon.
 
-function StudentBadge() {
+function StudentBadge(props) {
   return (
     <div>
-      <h3>Student Name</h3>
-      <p>Grade: 0</p>
+      <h3>{props.name}</h3>
+      <p>Grade: {props.grade}</p>
     </div>
-  )
+  );
 }
 
 function SectionA() {
@@ -63,19 +62,38 @@ function SectionA() {
   //          Why or why not?
   //
   //          answer:
+  function StudentBadge(props) {
+    return (
+      <div>
+        <h3>{props.name}</h3>
+        <p>Grade: {props.grade}</p>
+      </div>
+    )
+  }
 
-  return (
-    <div>
-      <h2>Section A — Props</h2>
-      <StudentBadge />
-      {/* A1 + A2: Render two more StudentBadge components here */}
+  function TeacherCard(props) {
+    return (
+      <div>
+        <h3>{props.name}</h3>
+        <p>Subject: {props.subject}</p>
+      </div>
+    )
+  }
 
-      {/* A3: Render your TeacherCard here */}
+  function SectionA() {
+    return (
+      <div>
+        <h2>Section A — Props</h2>
+        <StudentBadge name="Daniel" grade={95} />
+        <StudentBadge name="Maria" grade={88} />
+        <StudentBadge name="Carlos" grade={76} />
 
-    </div>
-  )
-}
+        {/* A3: Render your TeacherCard here */}
+        <TeacherCard name="Mr. Byron" subject="Programming" />
 
+      </div>
+    )
+  }
 
 // ------------------------------------------------------------
 // SECTION B — Props with Different Data Types
@@ -100,8 +118,6 @@ function SectionA() {
 //
 // Write PlayerCard here:
 
-
-
 function SectionB() {
   // B2.
   // Render three PlayerCard components with different values.
@@ -112,11 +128,9 @@ function SectionB() {
     <div>
       <h2>Section B — Props with Different Types</h2>
       {/* Render your PlayerCard components here */}
-
     </div>
-  )
+  );
 }
-
 
 // ------------------------------------------------------------
 // Do not edit below this line.
@@ -131,7 +145,7 @@ function Part2() {
       <hr />
       <SectionB />
     </section>
-  )
+  );
 }
 
-export default Part2
+export default Part2;
